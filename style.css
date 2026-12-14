@@ -1,0 +1,506 @@
+
+/* ==================== THEME VARIABLES ==================== */
+
+:root {
+    --background: #101216;
+    --textPrimary: #f1f3f5;
+    --textSecondary: #aeb7c3;
+    --accent: #68c5b6;
+    --accentHover: #8bd9cd;
+    --border: #303640;
+    --surface: #1b2028;
+    --surfaceLight: #242b35;
+    --transitionFast: 0.15s;
+    --transitionNormal: 0.2s;
+    --transitionSlow: 0.3s;
+}
+
+
+/* ==================== GLOBAL STYLING ==================== */
+
+/* Default page appearance */
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--textPrimary);
+    font-family: Arial, sans-serif;
+}
+
+/* Default heading styling */
+h1 {
+    font-size: 48px;
+}
+
+/* Default paragraph styling */
+p {
+    color: var(--textSecondary);
+    font-size: 18px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+
+/* ==================== PAGE LAYOUT ==================== */
+
+/* Centres the main content and limits its maximum width */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px;
+}
+
+
+/* ==================== NAVIGATION BAR ==================== */
+
+/* Sticky navigation bar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Positions the logo and navigation links */
+.navContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Website logo */
+.logo {
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* Horizontal arrangement of navigation links */
+.navLinks {
+    display: flex;
+    gap: 30px;
+}
+
+/* Default navigation link appearance */
+.navLinks a {
+    color: var(--textSecondary);
+    text-decoration: none;
+    font-size: 16px;
+}
+
+/* Navigation link hover state */
+.navLinks a:hover {
+    color: var(--accent);
+}
+
+
+/* ==================== HERO SECTION ==================== */
+
+/* Main introduction section */
+.hero {
+    padding: 10px 0 40px;
+}
+
+/* Small introductory label above the main heading */
+.heroLabel {
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+}
+
+/* Main name heading */
+.hero h1 {
+    font-size: 64px;
+    margin: 0 0 20px;
+    letter-spacing: -2px;
+}
+
+/* Introductory description */
+.heroDescription {
+    max-width: 650px;
+    font-size: 19px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+/* Horizontal arrangement of introduction buttons */
+.heroLinks {
+    display: flex;
+    gap: 12px;
+}
+
+
+/* ==================== BUTTONS ==================== */
+
+/* Shared styling for primary and secondary buttons */
+.primaryButton,
+.secondaryButton {
+    padding: 12px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Primary button - solid accent colour */
+.primaryButton {
+    background-color: var(--accent);
+    color: var(--background);
+}
+
+/* Secondary button - outlined appearance */
+.secondaryButton {
+    border: 1px solid var(--border);
+    color: var(--textPrimary);
+}
+
+/* Button hover states */
+.primaryButton:hover {
+    background-color: var(--accentHover);
+}
+
+.secondaryButton:hover {
+    border-color: var(--accent);
+}
+
+
+/* ==================== PROJECT SECTION ==================== */
+
+/* Overall project section spacing */
+.projectsSection {
+    margin-bottom: 60px;
+}
+
+/* Project section heading */
+.projectsSection h2 {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+/* Two-column grid containing all project cards */
+.projectGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+
+/* ==================== PROJECT CARDS ==================== */
+
+/* Shared appearance of all project cards */
+.projectCard {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+
+    /* Preserve appearance when used as a hyperlink */
+    color: inherit;
+    text-decoration: none;
+    display: block;
+
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+/* Highlight and raise the card when hovered over */
+.projectCard:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+/* Full-width card with a side-by-side layout */
+.projectWide {
+    grid-column: 1 / -1;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+}
+
+
+/* ==================== PROJECT MEDIA ==================== */
+
+/* 16:9 demonstration area for thumbnails and video previews */
+.projectMedia {
+    aspect-ratio: 16 / 9;
+    background-color: var(--surfaceLight);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: var(--textSecondary);
+}
+
+/* ==================== COSMARA MEDIA ==================== */
+
+/* Container for Cosmara screenshots */
+.cosmaraMedia {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+
+    padding: 24px;
+    background-color: var(--surfaceLight);
+}
+
+/* Individual portrait screenshot */
+.cosmaraScreenshot {
+    width: 45%;
+    max-width: 160px;
+    aspect-ratio: 9 / 16;
+
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: var(--textSecondary);
+    font-size: 13px;
+}
+
+
+/* ==================== PROJECT CONTENT ==================== */
+
+/* Container for the textual content beneath the media */
+.projectContent {
+    padding: 24px;
+}
+
+/* Project title and navigation arrow alignment */
+.projectContent h3 {
+    font-size: 24px;
+    margin: 0 0 12px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Project navigation arrow */
+.projectContent h3::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+
+    transform: rotate(45deg);
+    flex-shrink: 0;
+
+    margin-right: 4px;
+    transition: transform 0.2s;
+}
+
+/* Animate the arrow when hovering over the card */
+.projectCard:hover h3::after {
+    transform: translateX(4px) rotate(45deg);
+}
+
+/* Short project summary */
+.projectDescription {
+    color: var(--textSecondary);
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+
+/* ==================== TECHNOLOGY TAGS ==================== */
+
+/* Arranges technology tags horizontally, wrapping when necessary */
+.projectTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Appearance of individual technology tags */
+.projectTags span {
+    background-color: var(--surfaceLight);
+    color: var(--accent);
+
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+/* ==================== ABOUT ME SECTION ==================== */
+
+/* Separates the about section from the project gallery */
+.aboutSection {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+}
+
+/* About section heading */
+.aboutSection h2 {
+    font-size: 30px;
+    margin: 0 0 24px;
+}
+
+/* Limits paragraph width for comfortable reading */
+.aboutContent {
+    max-width: 850px;
+}
+
+/* About section paragraphs */
+.aboutContent p {
+    color: var(--textSecondary);
+    font-size: 16px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+/* ==================== FOOTER ==================== */
+
+/* Separates the footer from the main content */
+.footer {
+    border-top: 1px solid var(--border);
+    background-color: var(--background);
+}
+
+/* Positions the copyright and contact links */
+.footerContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 24px 40px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Copyright information */
+.footerCopyright {
+    color: var(--textSecondary);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Horizontal arrangement of contact links */
+.footerLinks {
+    display: flex;
+    gap: 24px;
+}
+
+/* Contact link appearance */
+.footerLinks a {
+    color: var(--textSecondary);
+    text-decoration: none;
+    font-size: 14px;
+
+    transition: color 0.2s;
+}
+
+/* Contact link hover state */
+.footerLinks a:hover {
+    color: var(--accent);
+}
+
+
+/* ==================== ACCESSIBILITY ==================== */
+
+/* Disable card animations for users who prefer reduced motion */
+
+
+@media (prefers-reduced-motion: reduce) {
+    .projectCard {
+        transition: none;
+    }
+
+    .projectCard:hover {
+        transform: none;
+    }
+
+    .projectContent h3::after {
+    transition: none;
+}
+
+.projectCard:hover h3::after {
+    transform: rotate(45deg);
+}
+
+    /* Disable smooth scrolling for reduced motion */
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+
+/* ==================== RESPONSIVE LAYOUT ==================== */
+
+/* Adjust the layout for smaller screens */
+@media (max-width: 700px) {
+
+    /* Reduce page padding */
+    .container {
+        padding: 20px;
+    }
+
+    /* Reduce navigation spacing */
+    .navContainer {
+        padding: 16px 20px;
+    }
+
+    .navLinks {
+        gap: 15px;
+    }
+
+    /* Reduce introduction size */
+    .hero {
+        padding: 30px 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .heroDescription {
+        font-size: 16px;
+    }
+
+    .heroLinks {
+        flex-wrap: wrap;
+    }
+
+    /* Switch the project grid to a single column */
+    .projectGrid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Stack Cosmara screenshots above the information */
+    .projectWide {
+        grid-template-columns: 1fr;
+    }
+
+    /* Reduce project content padding */
+    .projectContent {
+        padding: 20px;
+    }
+
+    /* Stack footer content on smaller screens */
+    .footerContainer {
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px 20px;
+    }
+}
