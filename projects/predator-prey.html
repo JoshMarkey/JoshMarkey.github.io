@@ -51,8 +51,8 @@
         <h1>Predator-Prey Simulation</h1>
 
         <p class="projectSubtitle">
-            An artificial life simulation exploring emergent
-            behaviours through predator-prey co-evolution.
+            A predator-prey simulation in which two species evolve simultaneously, developing
+            hunting and survival behaviours through neuroevolution.
         </p>
 
         <!-- Technologies used -->
@@ -61,6 +61,16 @@
             <span>NEAT</span>
             <span>Pygame</span>
         </div>
+        
+        <div class="projectButtons">
+
+        <a class="primaryButton"
+            href="https://github.com/JoshMarkey/Pred-Prey-Simulation"
+            target="_blank" rel="noopener noreferrer">
+            View Source Code
+        </a>
+
+</div>
 
     </section>
 
@@ -89,9 +99,19 @@
     <h2>Project Overview</h2>
 
     <p>
-        This project was developed as an investigation into evolution
-         and emergent behaviour within a predator-prey environment. 
-         Both species are controlled by NeuroEvolution of Augmenting Topologies (NEAT).
+        I developed this simulation as part of my MSc in Artificial Intelligence and Adaptive Systems.
+        The aim was to investigate the effects of different evolutionary pressures on the rate of
+         evolution within a predator-prey environment.
+    </p>
+
+    <p>
+        The project was based on the Red Queen and Court Jester hypotheses, exploring how competition
+         between species and changes within their environment influence the rate at which they evolve.
+    </p>
+
+    <p> 
+        Both species are controlled by NeuroEvolution of Augmenting Topologies (NEAT), allowing them
+         to develop their own hunting and survival behaviours without these being explicitly programmed.
     </p>
 
 </section>
@@ -103,7 +123,12 @@
     <h2>The Simulation</h2>
 
     <p>
-        Simulation mechanics and environment.
+        The simulation takes place within a continuous 2D environment, where predators must hunt prey
+         to survive, whilst prey must evade predators long enough to reproduce.
+    </p>
+    <p>
+        I developed the simulation in Python using Pygame, implementing the environment, entity
+         management, collision detection, sensory systems and reproduction mechanics.
     </p>
 
 </section>
@@ -115,9 +140,14 @@
     <h2>Agent Perception</h2>
 
     <p>
-        Agents perceive their surroundings through a raycasting
-        system, providing sensory information which is used
-        by their neural networks to determine their actions.
+        I implemented a raycasting system to allow agents to detect other entities within their surroundings.
+         Rays are cast at 10° intervals, with predators having a 90° field of view (FOV), and
+          prey having a 360° FOV.
+    </p>
+
+    <p>
+        The information collected in these rays is passed into the agent's neural network, determining
+        how it moves within the environment.
     </p>
 
     <figure class="projectFigure projectFigureSmall">
@@ -127,7 +157,7 @@
             loading="lazy">
 
         <figcaption>
-            Debug visualisation of an individual agent's sensory system.
+            Debug visualisation of agent's sensory system.
         </figcaption>
 
     </figure>
@@ -141,7 +171,20 @@
     <h2>Evolution and Adaptation</h2>
 
     <p>
-        Neural networks, reproduction and evolutionary mechanisms.
+        Unlike training an agent against a fixed environment, both species are continuously adapting to one another.
+         As predators become more effective at hunting, prey are placed under greater pressure to develop evasive
+         behaviour, and vice versa.
+    </p>
+
+    <p>
+        Through the use of NEAT, both the weights and topology of the neural networks evolve over time, allowing
+        agents to develop increasingly complex behaviours.
+    </p>
+
+    <p>
+        Reproduction occours continuously within the simulation rather than through fixed generations.
+         Predators must consume enough prey to reproduce, whilst prey reproduce after surviving for a set period of time.
+         Each offspring inherits a mutated version of its single parent's neural network.
     </p>
 
 </section>
@@ -153,7 +196,13 @@
     <h2>Emergent Behaviour</h2>
 
     <p>
-        Observed behaviours and population dynamics.
+        One of the most interesting outcomes of the simulation was observing behaviours which I had not explicitly
+         programmed. Predators developed chasing behaviours, whilst prey developed evasive movement and began clustering
+         together.
+    </p>
+
+    <p> 
+        Large changes in population were observed as behaviours are learnt and pressure gets applied to different species.
     </p>
 
     <figure class="projectFigure">
@@ -170,7 +219,64 @@
 
 </section>
 
+<!-- ==================== PERFORMANCE ==================== -->
+
+<section class="projectSection">
+
+    <h2>Performance Optimisation</h2>
+
+    <p>
+        As populations increased, raycasting became a significant performance bottleneck.
+         To address this, I implemented a spatial partitioning system, reducing the number
+         of entities that needed to be considered by each ray.
+    </p>
+
+    <p>
+        I also experimented with multithreading to see if parts of the raycasting could be
+        run in parallel to improve performance.
+    </p>
+
+</section>
+
+<!-- ==================== PROJECT NAVIGATION ==================== -->
+
+<div class="projectBottomNav">
+
+    <a class="backLink" href="../index.html#projects">
+        &larr; Back to Projects
+    </a>
+
+</div>
+
 </main>
+
+<!-- ==================== FOOTER ==================== -->
+
+<footer class="footer">
+
+    <div class="footerContainer">
+
+        <!-- Copyright information -->
+        <p class="footerCopyright">
+            &copy; 2026 Joshua Markey
+        </p>
+
+        <!-- Contact and professional links -->
+        <div class="footerLinks">
+
+            <a href="https://github.com/JoshMarkey"
+                target="_blank" rel="noopener noreferrer">GitHub</a>
+
+            <a href="https://www.linkedin.com/in/josh-markey-539015259"
+                target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+            <a href="mailto:joshua.markey@outlook.com">Email</a>
+
+        </div>
+
+    </div>
+
+</footer>
 
     </body>
 

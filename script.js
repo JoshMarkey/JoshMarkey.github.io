@@ -23,7 +23,7 @@ const previewObserver = new IntersectionObserver(entries => {
 
     entries.forEach(entry => {
 
-        if (entry.isIntersecting) {
+        if (entry.intersectionRatio >= 0.6) {
             playPreview(entry.target);
         }
         else {
