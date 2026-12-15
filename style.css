@@ -233,7 +233,12 @@ html {
 
 /* 16:9 demonstration area for thumbnails and video previews */
 .projectMedia {
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
     aspect-ratio: 16 / 9;
+
     background-color: var(--surfaceLight);
 
     display: flex;
@@ -241,8 +246,6 @@ html {
     justify-content: center;
 
     color: var(--textSecondary);
-    position: relative;
-    overflow: hidden;
 }
 
 /* Shared thumbnail and preview positioning */
@@ -499,16 +502,12 @@ html {
 .projectVideo {
     display: block;
     width: 100%;
+    max-width: 100%;
     aspect-ratio: 16 / 9;
     background-color: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     box-sizing: border-box;
-}
-
-/* Project images */
-.projectFigure {
-    margin: 24px 0 0;
 }
 
 .projectFigure img {
@@ -517,6 +516,11 @@ html {
     height: auto;
     margin: 0 auto;
     border-radius: 8px;
+}
+
+/* Project images */
+.projectFigure {
+    margin: 24px 0 0;
 }
 
 /* Smaller supporting images */
