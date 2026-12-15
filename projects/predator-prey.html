@@ -1,26 +1,176 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
     <!-- ==================== DOCUMENT HEAD ==================== -->
 
     <head>
-        <title>Predator Prey Simulation | Joshua Markey</title>
+        <title>Predator-Prey Simulation | Joshua Markey</title>
         <link rel="stylesheet" href="../style.css">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
+
+
 
     <body>
 
-        <!-- ==================== PROJECT CONTENT ==================== -->
+<header class="navbar">
+    <div class="navContainer">
 
-        <main class="container">
+        <!-- Website logo -->
+        <a class="logo" href="../index.html">JM</a>
 
-            <a href="../index.html">Back to Portfolio</a>
+        <!-- Navigation links -->
+        <nav class="navLinks">
+            <a href="../index.html#projects">Projects</a>
+            <a href="../index.html#about">About</a>
+            <a href="../assets/documents/JoshuaMarkeyCV.pdf"
+                target="_blank" rel="noopener noreferrer">CV</a>
+            <a href="https://github.com/JoshMarkey"
+                target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
 
-            <h1>Predator Prey Simulation</h1>
+    </div>
+</header>
 
-            <p>Project details coming soon.</p>
+<!-- ==================== MAIN CONTENT ==================== -->
 
-        </main>
+<main class="container">
+
+    <!-- ==================== PROJECT HEADER ==================== -->
+
+    <section class="projectHeader">
+
+        <a class="backLink" href="../index.html#projects">
+            &larr; Back to Projects
+        </a>
+
+        <p class="projectCategory">ARTIFICIAL LIFE & SIMULATION</p>
+
+        <h1>Predator-Prey Simulation</h1>
+
+        <p class="projectSubtitle">
+            An artificial life simulation exploring emergent
+            behaviours through predator-prey co-evolution.
+        </p>
+
+        <!-- Technologies used -->
+        <div class="projectTags">
+            <span>Python</span>
+            <span>NEAT</span>
+            <span>Pygame</span>
+        </div>
+
+    </section>
+
+    <!-- ==================== PROJECT DEMONSTRATION ==================== -->
+
+<section class="projectDemonstration">
+
+    <video class="projectVideo"
+        controls
+        preload="metadata"
+        poster="../assets/projects/predatorPrey/thumbnail.png">
+
+        <source src="../assets/projects/predatorPrey/demo.mp4"
+            type="video/mp4">
+
+        Your browser does not support video playback.
+
+    </video>
+
+</section>
+
+<!-- ==================== PROJECT OVERVIEW ==================== -->
+
+<section class="projectSection">
+
+    <h2>Project Overview</h2>
+
+    <p>
+        This project was developed as an investigation into evolution
+         and emergent behaviour within a predator-prey environment. 
+         Both species are controlled by NeuroEvolution of Augmenting Topologies (NEAT).
+    </p>
+
+</section>
+
+<!-- ==================== SIMULATION ==================== -->
+
+<section class="projectSection">
+
+    <h2>The Simulation</h2>
+
+    <p>
+        Simulation mechanics and environment.
+    </p>
+
+</section>
+
+<!-- ==================== AGENT PERCEPTION ==================== -->
+
+<section class="projectSection">
+
+    <h2>Agent Perception</h2>
+
+    <p>
+        Agents perceive their surroundings through a raycasting
+        system, providing sensory information which is used
+        by their neural networks to determine their actions.
+    </p>
+
+    <figure class="projectFigure projectFigureSmall">
+
+        <img src="../assets/projects/predatorPrey/raycasting.png"
+            alt="Debug visualisation of an agent's raycasting system"
+            loading="lazy">
+
+        <figcaption>
+            Debug visualisation of an individual agent's sensory system.
+        </figcaption>
+
+    </figure>
+
+</section>
+
+<!-- ==================== EVOLUTION ==================== -->
+
+<section class="projectSection">
+
+    <h2>Evolution and Adaptation</h2>
+
+    <p>
+        Neural networks, reproduction and evolutionary mechanisms.
+    </p>
+
+</section>
+
+<!-- ==================== EMERGENT BEHAVIOUR ==================== -->
+
+<section class="projectSection">
+
+    <h2>Emergent Behaviour</h2>
+
+    <p>
+        Observed behaviours and population dynamics.
+    </p>
+
+    <figure class="projectFigure">
+
+        <img src="../assets/projects/predatorPrey/population.png"
+            alt="Predator and prey population changes over time"
+            loading="lazy">
+
+        <figcaption>
+            Changes in population throughout the simulation.
+        </figcaption>
+
+    </figure>
+
+</section>
+
+</main>
 
     </body>
 
