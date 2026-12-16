@@ -1,26 +1,294 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
     <!-- ==================== DOCUMENT HEAD ==================== -->
 
     <head>
-        <title>2048 | Joshua Markey</title>
+        <title>2048 AI Framework | Joshua Markey</title>
         <link rel="stylesheet" href="../style.css">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
 
     <body>
 
-        <!-- ==================== PROJECT CONTENT ==================== -->
+        <!-- ==================== NAVIGATION BAR ==================== -->
+
+        <header class="navbar">
+            <div class="navContainer">
+
+                <!-- Website logo -->
+                <a class="logo" href="../index.html">JM</a>
+
+                <!-- Navigation links -->
+                <nav class="navLinks">
+                    <a href="../index.html#projects">Projects</a>
+                    <a href="../index.html#about">About</a>
+                    <a href="../assets/documents/JoshuaMarkeyCV.pdf"
+                        target="_blank" rel="noopener noreferrer">CV</a>
+                    <a href="https://github.com/JoshMarkey"
+                        target="_blank" rel="noopener noreferrer">GitHub</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
 
         <main class="container">
 
-            <a href="../index.html">Back to Portfolio</a>
+            <!-- ==================== PROJECT HEADER ==================== -->
 
-            <h1 Cosmara</h1>
+            <section class="projectHeader">
 
-            <p>Project details coming soon.</p>
+                <a class="backLink" href="../index.html#projects">
+                    &larr; Back to Projects
+                </a>
+
+                <p class="projectCategory">ARTIFICIAL INTELLIGENCE & REINFORCEMENT LEARNING</p>
+
+                <h1>2048 AI Framework</h1>
+
+                <p class="projectSubtitle">
+                    A custom reinforcement learning framework using two-stream temporal difference
+                    learning and n-tuple networks to train an agent to play 2048.
+                </p>
+
+                <!-- Technologies used -->
+                <div class="projectTags">
+                    <span>C++</span>
+                    <span>Raylib</span>
+                    <span>Reinforcement Learning</span>
+                </div>
+
+                <div class="projectButtons">
+
+                    <a class="primaryButton"
+                        href="https://github.com/JoshMarkey/2048-AI-using-n-Tuple-Networks-and-TD-Lambda"
+                        target="_blank" rel="noopener noreferrer">
+                        View Source Code
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- ==================== PROJECT DEMONSTRATION ==================== -->
+
+            <section class="projectDemonstration">
+
+                <video class="projectVideo"
+                    controls
+                    muted
+                    autoplay
+                    playsinline
+                    poster="../assets/projects/2048/thumbnail.webp">
+
+                    <source src="../assets/projects/2048/demo.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+            </section>
+
+            <!-- ==================== PROJECT OVERVIEW ==================== -->
+
+            <section class="projectSection">
+
+                <h2>Project Overview</h2>
+
+                <p>
+                    I developed a reinforcement learning framework from scratch in C++, using it to train an agent
+                     to play 2048. This included a custom implementation of the game, the learning algorithms, and
+                     systems for training, evaluating and visualising the agent.
+                </p>
+
+                <p>
+                    The project was my MSc dissertation, in which I explored a two-stream learning architecture
+                     that processes rewards and punishments independently. The system was implemented using no
+                     external AI libraries.
+                </p>
+
+            </section>
+
+            <!-- ==================== REINFORCEMENT LEARNING ==================== -->
+
+            <section class="projectSection">
+
+                <h2>Reinforcement Learning</h2>
+
+                <p>
+                    I implemented a two-stream temporal difference learning system, separating positive and negative
+                     reinforcement into independent value functions. Each stream has its own learning rate and discount
+                     factor, with their outputs combined to evaluate the actions available to the agent.
+                </p>
+
+                <p>
+                    I extended this system to support TD(λ), using eligibility traces to distribute rewards and punishments
+                     across previously visited states rather than just the most recent one. This allowed the agent to
+                     learn from the sequences of moves which lead to an outcome.
+                </p>
+
+                <p>
+                    I also designed and experimented with different reward functions, incentivising tile merges, preserving
+                     empty spaces and encouraging the agent to keep its highest value tile in a corner of the board.
+                </p>
+            </section>
+
+            <!-- ==================== N-TUPLE NETWORKS ==================== -->
+
+            <section class="projectSection">
+
+                <h2>N-Tuple Networks</h2>
+
+                <p>
+                    I implemented an n-tuple network to approximate the value of a board state without needing to store
+                     every possible board configuration. The network uses 17 overlapping patterns, each containing 4 tiles,
+                    covering rows, columns and 2x2 squares.
+                </p>
+
+                <p>
+                    Each tile is encoded using its base 2 logarithmic value, with the four encoded values combined into
+                     a single integer index. Each pattern contains two lookup tables of 65,536 entries, one for each learning
+                     stream
+                </p>
+
+                <p>
+                    By summing the relevant weights from each pattern, the agent can estimate the value of a board state
+                     through a series of lookup operations. This provides an alternative to neural networks without
+                     requiring forward propagation through multiple layers or backpropagation.
+                </p>
+
+            </section>
+
+            <!-- ==================== TRAINING AND OPTIMISATION ==================== -->
+
+            <section class="projectSection">
+
+                <h2>Training and Optimisation</h2>
+
+                <p>
+                    To increase the number of board configurations encountered during training, I implemented a system
+                     which generates all eight rotational and reflective symmetries of a board state. This allowed the
+                      agent to learn from multiple configurations without needing to simulate additional games.
+                </p>
+
+                <p>
+                    I implemented an experience replay buffer, allowing previously encountered states and their
+                     associated rewards to be reused during training.
+                </p>
+
+                <p>
+                    I also experimented with multithreading, running multiple training episodes in parallel using a shared
+                     n-tuple network. Mutexes were used to protect individual patterns when updating weights, rather than
+                     locking the entire network.
+                </p>
+
+            </section>
+
+            <!-- ==================== RESULTS ==================== -->
+
+            <section class="projectSection">
+
+                <h2>Results</h2>
+
+                <p>
+                    To evaluate the effectiveness of eligibility traces, I compared TD(0) and TD(λ) under the same training
+                     conditions. Across five training runs for each configuration, TD(λ) achieved a mean best evaluation score
+                     of 9,513, compared to 2,032 using TD(0), an improvement of approximately 4.7 times.
+                </p>
+
+                <figure class="projectFigure projectFigureSmall">
+
+                    <img src="../assets/projects/2048/tdComparison.png"
+                        alt="Mean score comparison of TD(0) and TD(λ) during training"
+                        loading="lazy">
+
+                    <figcaption>
+                        Mean score comparison between TD(0) and TD(λ).
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    Following experimentation with reward functions and hyperparameters, my best performing model was
+                     trained over 40,000 games, progressively reaching higher tile values throughout training and eventually
+                     achieving the 4096 tile.
+                </p>
+
+                <figure class="projectFigure projectFigureSmall">
+
+                    <img src="../assets/projects/2048/trainingScore.png"
+                        alt="Mean score progression throughout training"
+                        loading="lazy">
+
+                    <figcaption>
+                        Mean score progression throughout training.
+                    </figcaption>
+
+                </figure>
+
+                <p>
+                    The final model was evaluated over 10,000 games, reaching at least the 1024 tile in 56.33% of games and
+                     the 2048 tile in 10.92%.
+                </p>
+
+                <figure class="projectFigure projectFigureSmall">
+
+                    <img src="../assets/projects/2048/trainingTile.png"
+                        alt="Highest tile reached throughout training"
+                        loading="lazy">
+
+                    <figcaption>
+                        Highest tile progression throughout training.
+                    </figcaption>
+
+                </figure>
+
+            </section>
+
+            <!-- ==================== PROJECT NAVIGATION ==================== -->
+
+            <div class="projectBottomNav">
+
+                <a class="backLink" href="../index.html#projects">
+                    &larr; Back to Projects
+                </a>
+
+            </div>
 
         </main>
+
+        <!-- ==================== FOOTER ==================== -->
+
+        <footer class="footer">
+
+            <div class="footerContainer">
+
+                <!-- Copyright information -->
+                <p class="footerCopyright">
+                    &copy; 2026 Joshua Markey
+                </p>
+
+                <!-- Contact and professional links -->
+                <div class="footerLinks">
+
+                    <a href="https://github.com/JoshMarkey"
+                        target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                    <a href="https://www.linkedin.com/in/josh-markey-539015259"
+                        target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                    <a href="mailto:joshua.markey@outlook.com">Email</a>
+
+                </div>
+
+            </div>
+
+        </footer>
 
     </body>
 
