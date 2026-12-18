@@ -95,6 +95,8 @@
 
 </section>
 
+<div class="projectArticle">
+
 <!-- ==================== PROJECT OVERVIEW ==================== -->
 
 <section class="projectSection">
@@ -142,28 +144,36 @@
 
     <h2>Agent Perception</h2>
 
-    <p>
-        I implemented a raycasting system to allow agents to detect other entities within their surroundings.
-         Rays are cast at 10° intervals, with predators having a 90° field of view (FOV), and
-          prey having a 360° FOV.
-    </p>
+    <div class="projectSplit">
 
-    <p>
-        The information collected in these rays is passed into the agent's neural network, determining
-        how it moves within the environment.
-    </p>
+        <div>
+            <p>
+                I implemented a raycasting system to allow agents to detect
+                other entities within their surroundings. Rays are cast at
+                10° intervals, with predators having a 90° field of view
+                (FOV), and prey having a 360° FOV.
+            </p>
 
-    <figure class="projectFigure projectFigureSmall">
+            <p>
+                The information collected in these rays is passed into
+                the agent's neural network, determining how it moves
+                within the environment.
+            </p>
+        </div>
 
-        <img src="../assets/projects/predatorPrey/raycasting.png"
-            alt="Debug visualisation of an agent's raycasting system"
-            loading="lazy">
+        <figure class="projectFigure">
 
-        <figcaption>
-            Debug visualisation of agent's sensory system.
-        </figcaption>
+            <img src="../assets/projects/predatorPrey/raycasting.png"
+                alt="Debug visualisation of predator and prey raycasting"
+                loading="lazy">
 
-    </figure>
+            <figcaption>
+                Debug visualisation of the agents' sensory systems.
+            </figcaption>
+
+        </figure>
+
+    </div>
 
 </section>
 
@@ -185,7 +195,7 @@
     </p>
 
     <p>
-        Reproduction occours continuously within the simulation rather than through fixed generations.
+        Reproduction occurs continuously within the simulation rather than through fixed generations.
          Predators must consume enough prey to reproduce, whilst prey reproduce after surviving for a set period of time.
          Each offspring inherits a mutated version of its single parent's neural network.
     </p>
@@ -240,6 +250,8 @@
     </p>
 
 </section>
+
+</div>
 
 <!-- ==================== PROJECT NAVIGATION ==================== -->
 

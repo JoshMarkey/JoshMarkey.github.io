@@ -177,23 +177,22 @@ html {
 
 /* ==================== PROJECT SECTION ==================== */
 
-/* Overall project section spacing */
+
 .projectsSection {
     margin-bottom: 60px;
 }
 
-/* Project section heading */
 .projectsSection h2 {
     font-size: 30px;
     margin-bottom: 24px;
 }
 
-/* Two-column grid containing all project cards */
 .projectGrid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
 }
+
 
 
 /* ==================== PROJECT CARDS ==================== */
@@ -510,17 +509,23 @@ html {
     box-sizing: border-box;
 }
 
+/* Limits the width of written project content */
+.projectArticle {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Project images */
+.projectFigure {
+    margin: 24px 0 0;
+}
+
 .projectFigure img {
     display: block;
     max-width: 100%;
     height: auto;
     margin: 0 auto;
     border-radius: 8px;
-}
-
-/* Project images */
-.projectFigure {
-    margin: 24px 0 0;
 }
 
 /* Smaller supporting images */
@@ -541,7 +546,7 @@ html {
 /* Project sections */
 .projectSection {
     border-top: 1px solid var(--border);
-    padding: 32px 0;
+    padding: 40px 0;
 }
 
 .projectSection h2 {
@@ -551,13 +556,31 @@ html {
 
 .projectSection p {
     color: var(--textSecondary);
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.8;
-    margin: 0 0 16px;
+    margin: 0 0 18px;
 }
 
 .projectSection p:last-child {
     margin-bottom: 0;
+}
+
+/* Highlights important technical details */
+.projectSection strong {
+    color: var(--textPrimary);
+    font-weight: 600;
+}
+
+/* Side-by-side text and supporting images */
+.projectSplit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: center;
+}
+
+.projectSplit .projectFigure {
+    margin: 0;
 }
 
 /* Technical breakdown */
@@ -567,7 +590,6 @@ html {
     gap: 20px;
 }
 
-
 /* Bottom project navigation */
 .projectBottomNav {
     border-top: 1px solid var(--border);
@@ -576,6 +598,14 @@ html {
 
 .projectBottomNav .backLink {
     margin-bottom: 0;
+}
+
+/* Stack side-by-side content on smaller screens */
+@media (max-width: 850px) {
+    .projectSplit {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
 }
 
 
