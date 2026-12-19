@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="530" viewBox="0 0 780 530" role="img" aria-labelledby="title desc">
+  <title id="title">N-tuple pattern lookup</title>
+  <desc id="desc">Four tiles from the top-left of a 2048 board are extracted and encoded as their base-2 exponents. The encoded values form an index into both the positive and negative learning streams' lookup tables. The process repeats across the 17 patterns and retrieved weights are summed within each stream.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#65bdb1"/>
+    </marker>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; }
+      .heading { fill: #f1f3f5; font-size: 21px; font-weight: 600; }
+      .label { fill: #aeb7c3; font-size: 17px; }
+      .number { font-size: 22px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+      .small { fill: #aeb7c3; font-size: 15px; text-anchor: middle; }
+      .arrow { fill: none; stroke: #65bdb1; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="778" height="528" rx="14" fill="#191d24" stroke="#303640" stroke-width="2"/>
+
+  <!-- Board -->
+  <text x="38" y="47" class="heading">Board state</text>
+  <rect x="34" y="69" width="294" height="294" rx="10" fill="#111419" stroke="#343c46"/>
+  <g opacity=".65">
+    <rect x="180" y="80" width="63" height="63" rx="4" fill="#f58c69"/>
+    <rect x="249" y="80" width="63" height="63" rx="4" fill="#f67b5f"/>
+    <rect x="180" y="149" width="63" height="63" rx="4" fill="#f2b179"/>
+    <rect x="249" y="149" width="63" height="63" rx="4" fill="#eee0c6"/>
+    <rect x="42" y="218" width="63" height="63" rx="4" fill="#eee0c6"/>
+    <rect x="111" y="218" width="63" height="63" rx="4" fill="#f2b179"/>
+    <rect x="180" y="218" width="63" height="63" rx="4" fill="#f67b5f"/>
+    <rect x="249" y="218" width="63" height="63" rx="4" fill="#ed664f"/>
+    <rect x="42" y="287" width="63" height="63" rx="4" fill="#363c46"/>
+    <rect x="111" y="287" width="63" height="63" rx="4" fill="#eee5da"/>
+    <rect x="180" y="287" width="63" height="63" rx="4" fill="#eee0c6"/>
+    <rect x="249" y="287" width="63" height="63" rx="4" fill="#f2b179"/>
+    <g class="number" fill="#292725">
+      <text x="211.5" y="111.5">16</text><text x="280.5" y="111.5">32</text>
+      <text x="211.5" y="180.5">8</text><text x="280.5" y="180.5">4</text>
+      <text x="73.5" y="249.5">4</text><text x="142.5" y="249.5">8</text>
+      <text x="211.5" y="249.5">32</text><text x="280.5" y="249.5">64</text>
+      <text x="142.5" y="318.5">2</text><text x="211.5" y="318.5">4</text><text x="280.5" y="318.5">8</text>
+    </g>
+  </g>
+  <rect x="42" y="80" width="63" height="63" rx="4" fill="#eee5da"/>
+  <rect x="111" y="80" width="63" height="63" rx="4" fill="#eee0c6"/>
+  <rect x="42" y="149" width="63" height="63" rx="4" fill="#f2b179"/>
+  <rect x="111" y="149" width="63" height="63" rx="4" fill="#f58c69"/>
+  <g class="number" fill="#292725">
+    <text x="73.5" y="111.5">2</text><text x="142.5" y="111.5">4</text>
+    <text x="73.5" y="180.5">8</text><text x="142.5" y="180.5">16</text>
+  </g>
+  <rect x="38" y="76" width="140" height="140" rx="8" fill="none" stroke="#65bdb1" stroke-width="4"/>
+  <rect x="39" y="383" width="16" height="16" rx="3" stroke="#65bdb1" fill="none" stroke-width="2"/>
+  <text x="65" y="397" class="label">One of 17 patterns</text>
+
+  <!-- Carry the selected pattern to the encoding flow -->
+  <path d="M328 111 H369" class="arrow" marker-end="url(#arrow)"/>
+
+  <!-- Extracted tile pattern -->
+  <text x="390" y="47" class="heading">Selected 2×2 pattern</text>
+  <g>
+    <rect x="390" y="69" width="76" height="54" rx="5" fill="#eee5da"/>
+    <rect x="482" y="69" width="76" height="54" rx="5" fill="#eee0c6"/>
+    <rect x="574" y="69" width="76" height="54" rx="5" fill="#f2b179"/>
+    <rect x="666" y="69" width="76" height="54" rx="5" fill="#f58c69"/>
+    <g class="number" fill="#292725">
+      <text x="428" y="96">2</text><text x="520" y="96">4</text>
+      <text x="612" y="96">8</text><text x="704" y="96">16</text>
+    </g>
+  </g>
+
+  <!-- Encoding -->
+  <g class="arrow" marker-end="url(#arrow)">
+    <path d="M428 132 V154"/><path d="M520 132 V154"/><path d="M612 132 V154"/><path d="M704 132 V154"/>
+  </g>
+  <rect x="390" y="161" width="76" height="48" rx="5" fill="#202a30" stroke="#65bdb1"/>
+  <rect x="482" y="161" width="76" height="48" rx="5" fill="#202a30" stroke="#65bdb1"/>
+  <rect x="574" y="161" width="76" height="48" rx="5" fill="#202a30" stroke="#65bdb1"/>
+  <rect x="666" y="161" width="76" height="48" rx="5" fill="#202a30" stroke="#65bdb1"/>
+  <g class="number" fill="#f1f3f5" font-size="20">
+    <text x="428" y="185">1</text><text x="520" y="185">2</text>
+    <text x="612" y="185">3</text><text x="704" y="185">4</text>
+  </g>
+  <text x="566" y="233" class="small">Encode each tile as log₂(value)</text>
+  <path d="M566 243 V267" class="arrow" marker-end="url(#arrow)"/>
+
+  <!-- Lookup address -->
+  <rect x="414" y="274" width="304" height="57" rx="8" fill="#252d36" stroke="#596875"/>
+  <text x="566" y="297" class="heading" text-anchor="middle" font-size="19">Lookup table index</text>
+  <text x="566" y="319" class="small">Combine the four encoded values</text>
+
+  <!-- Separate lookup tables -->
+  <path d="M566 331 V348 H478 V365" class="arrow" marker-end="url(#arrow)"/>
+  <path d="M566 348 H658 V365" class="arrow" marker-end="url(#arrow)"/>
+  <rect x="390" y="372" width="176" height="77" rx="8" fill="#20332f" stroke="#65bdb1"/>
+  <rect x="574" y="372" width="168" height="77" rx="8" fill="#333035" stroke="#d78e80"/>
+  <text x="478" y="396" fill="#b3dfd5" text-anchor="middle" font-size="17" font-weight="600">Positive stream</text>
+  <text x="658" y="396" fill="#edb4a7" text-anchor="middle" font-size="17" font-weight="600">Negative stream</text>
+  <text x="478" y="418" class="small">65,536 weights</text>
+  <text x="658" y="418" class="small">65,536 weights</text>
+  <text x="478" y="439" fill="#b3dfd5" font-size="15" text-anchor="middle">Retrieve weight</text>
+  <text x="658" y="439" fill="#edb4a7" font-size="15" text-anchor="middle">Retrieve weight</text>
+
+  <!-- Summary -->
+  <path d="M38 470 H742" stroke="#343c46"/>
+  <text x="390" y="503" text-anchor="middle" fill="#aeb7c3" font-size="17">Repeat for all patterns and sum the retrieved weights within each stream.</text>
+</svg>

@@ -356,6 +356,7 @@ html {
 }
 
 
+
 /* ==================== TECHNOLOGY TAGS ==================== */
 
 /* Arranges technology tags horizontally, wrapping when necessary */
@@ -582,6 +583,11 @@ html {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 32px;
     align-items: center;
+}
+
+/* Side-by-side layout with a larger image */
+.projectSplitWideImage {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 }
 
 .projectSplit .projectFigure {
