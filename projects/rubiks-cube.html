@@ -151,9 +151,6 @@
                 <p>
                     Both phases use an iterative deepening search, gradually increasing the search depth until a solution is found.
                 </p>
-                <p>
-                    An experienced human speedcuber takes roughly 60 moves on average to solve the cube, whereas this method takes a maximum of 30.
-                </p>
 
             </section>
 
@@ -170,6 +167,28 @@
                 <p>
                     I also implemented pruning tables which store the minimum number of moves required to reach certain target conditions. These
                      allow branches of the search to be discarded if they cannot reach the target within the remaining search depth.
+                </p>
+
+            </section>
+
+            <!-- ==================== SOLVER PERFORMANCE ==================== -->
+
+            <section class="projectSection">
+
+                <h2>Solver Performance</h2>
+
+                <p>
+                    To evaluate the performance of my solver, I tested it against
+                    100 cubes, each scrambled using 25 randomly selected moves.
+                    Every cube was successfully solved, with an average solving
+                    time of 39.35ms and a maximum of 266.08ms.
+                </p>
+
+                <p>
+                    Solutions required an average of 22.98 moves, with the longest
+                    solution requiring 25 moves. The benchmark excluded lookup
+                    table generation and animation time, measuring the performance
+                    of the solver itself.
                 </p>
 
             </section>

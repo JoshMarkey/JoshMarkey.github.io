@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="458" viewBox="0 0 800 458" role="img" aria-labelledby="title desc">
+<title id="title">Mean raycasting time with and without spatial partitioning</title>
+<desc id="desc">Across ten fixed population snapshots per size, 100 agents took 25.71 milliseconds without a spatial grid and 6.45 milliseconds with it. At 200 agents, these times were 102.31 and 24.27 milliseconds, and at 500 agents, 621.55 and 144.15 milliseconds. Grid rebuilding is included in timings.</desc>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#f1f3f5}.label{font-size:16px;fill:#aeb7c3}.value{font-size:15px;font-weight:600}.speed{font-size:19px;font-weight:700;fill:#65bdb1}</style>
+<rect x="1" y="1" width="798" height="456" rx="14" fill="#191d24" stroke="#303640" stroke-width="2"/>
+<text x="28" y="39" font-weight="600" font-size="23">Raycasting performance</text>
+<text x="28" y="65" class="label">Mean sensing pass time across 10 snapshots per population size</text>
+<rect x="29" y="85" width="15" height="15" rx="3" fill="#85909c"/>
+<text x="54" y="98" class="label">Without spatial grid</text>
+<rect x="253" y="85" width="15" height="15" rx="3" fill="#65bdb1"/>
+<text x="278" y="98" class="label">With spatial grid</text>
+<text x="747" y="126" class="label" text-anchor="middle">Speedup</text>
+<line x1="132.0" y1="134" x2="132.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="132.0" y="412" text-anchor="middle" class="label" font-size="14">0</text>
+<line x1="212.0" y1="134" x2="212.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="212.0" y="412" text-anchor="middle" class="label" font-size="14">100</text>
+<line x1="292.0" y1="134" x2="292.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="292.0" y="412" text-anchor="middle" class="label" font-size="14">200</text>
+<line x1="372.0" y1="134" x2="372.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="372.0" y="412" text-anchor="middle" class="label" font-size="14">300</text>
+<line x1="452.0" y1="134" x2="452.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="452.0" y="412" text-anchor="middle" class="label" font-size="14">400</text>
+<line x1="532.0" y1="134" x2="532.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="532.0" y="412" text-anchor="middle" class="label" font-size="14">500</text>
+<line x1="612.0" y1="134" x2="612.0" y2="394" stroke="#343c46" stroke-width="1"/>
+<text x="612.0" y="412" text-anchor="middle" class="label" font-size="14">600</text>
+<text x="28" y="177" font-size="19" font-weight="600">100</text><text x="28" y="196" class="label">agents</text>
+<rect x="132" y="144" width="20.57" height="23" rx="3" fill="#85909c"/>
+<text x="159.57" y="160" class="value">25.71</text>
+<rect x="132" y="175" width="5.16" height="23" rx="3" fill="#65bdb1"/>
+<text x="144.16" y="191" class="value">6.45</text>
+<text x="747" y="177" text-anchor="middle" class="speed">3.99×</text>
+<text x="28" y="263" font-size="19" font-weight="600">200</text><text x="28" y="282" class="label">agents</text>
+<rect x="132" y="230" width="81.85" height="23" rx="3" fill="#85909c"/>
+<text x="220.85" y="246" class="value">102.31</text>
+<rect x="132" y="261" width="19.42" height="23" rx="3" fill="#65bdb1"/>
+<text x="158.42" y="277" class="value">24.27</text>
+<text x="747" y="263" text-anchor="middle" class="speed">4.21×</text>
+<text x="28" y="349" font-size="19" font-weight="600">500</text><text x="28" y="368" class="label">agents</text>
+<rect x="132" y="316" width="497.24" height="23" rx="3" fill="#85909c"/>
+<text x="636.24" y="332" class="value">621.55</text>
+<rect x="132" y="347" width="115.32" height="23" rx="3" fill="#65bdb1"/>
+<text x="254.32" y="363" class="value">144.15</text>
+<text x="747" y="349" text-anchor="middle" class="speed">4.31×</text>
+<text x="372" y="438" class="label" text-anchor="middle">Time (ms) · Grid rebuilding included</text>
+</svg>

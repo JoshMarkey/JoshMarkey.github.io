@@ -232,22 +232,37 @@
 
 </section>
 
-<!-- ==================== PERFORMANCE ==================== -->
-
 <section class="projectSection">
 
     <h2>Performance Optimisation</h2>
 
     <p>
-        As populations increased, raycasting became a significant performance bottleneck.
-         To address this, I implemented a spatial partitioning system, reducing the number
-         of entities that needed to be considered by each ray.
+        As populations increased, raycasting became a significant
+        performance bottleneck. To address this, I implemented a spatial
+        partitioning system, reducing the number of entities that needed
+        to be considered by each ray.
     </p>
 
     <p>
-        I also experimented with multithreading to see if parts of the raycasting could be
-        run in parallel to improve performance.
+        I benchmarked the raycasting system at three different population
+        sizes, using 10 population arrangements per test within a
+        1280x720 environment. At 500 agents, spatial partitioning reduced
+        the average raycasting time from 621.55ms to 144.15ms, a 4.31x
+        speed improvement, whilst producing identical raycasting results.
     </p>
+
+    <figure class="projectFigure">
+
+        <img src="../assets/projects/predatorPrey/raycastingBenchmark.svg"
+            alt="Raycasting performance with and without spatial partitioning"
+            loading="lazy">
+
+        <figcaption>
+            Raycasting performance comparison, including grid rebuilding.
+            Both implementations were benchmarked on a single thread.
+        </figcaption>
+
+    </figure>
 
 </section>
 
