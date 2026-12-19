@@ -274,32 +274,37 @@ html {
 
 /* Container for Cosmara screenshots */
 .cosmaraMedia {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     gap: 16px;
-
-    padding: 24px;
-    background-color: var(--surfaceLight);
+    padding: 12px;
+    box-sizing: border-box;
 }
 
 /* Individual portrait screenshot */
 .cosmaraScreenshot {
-    width: 45%;
-    max-width: 160px;
-    aspect-ratio: 9 / 16;
-
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: 45%;
+    object-fit: contain;
     border-radius: 8px;
-    overflow: hidden;
+}
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* Cosmara demonstration video */
+.cosmaraVideo {
+    aspect-ratio: 1496 / 1058;
+    max-width: 850px;
+    margin: 0 auto;
+}
 
-    color: var(--textSecondary);
-    font-size: 13px;
+/* Private repository indicator */
+.privateRepo {
+    padding: 12px 24px;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: var(--background);
+    font-size: 15px;
+    font-weight: bold;
+    cursor: default;
 }
 
 

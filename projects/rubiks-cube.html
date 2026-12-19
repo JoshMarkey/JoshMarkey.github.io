@@ -94,13 +94,14 @@
             </section>
 
             <!-- ==================== PROJECT OVERVIEW ==================== -->
+             <div class="projectArticle">
 
             <section class="projectSection">
 
                 <h2>Project Overview</h2>
 
                 <p>
-                    I developed an interactive Rubik's Cube solver in unity using C#. The application allows users
+                    I developed an interactive Rubik's Cube solver in Unity using C#. The application allows users
                      to scramble the cube, generate a solution and watch each move being performed. The solver uses
                      Kociemba's two-phase algorithm, using a combination of depth limited search and precomputed
                      lookup tables to reduce the number of cube states explored during the search.
@@ -116,7 +117,7 @@
 
                 <p>
                     A 3x3 Rubik's cube has 12 edges with 2 possible orientations, and 8 corners with 3 possible orientations.
-                     The center pieces of a Rubik's cube cannot move, they define the colour of the side. This data is stored
+                     The centre pieces of a Rubik's cube cannot move, they define the colour of the side. This data is stored
                      independently of the visual representation of the cube inside Unity, allowing the solver to explore
                      different states without needing to touch the visuals.
                 </p>
@@ -134,11 +135,11 @@
                 <h2>Two-Phase Solver</h2>
 
                 <p>
-                    I implemented Kociemba's two-phase algorithm, which breaks the process od solving into two separate search problems.
+                    I implemented Kociemba's two-phase algorithm, which breaks the process of solving into two separate search problems.
                 </p>
                 <p>
                     The first phase aims to correctly orient all corners and edges, whilst also moving the four middle layer edges into
-                     the middle layer. The pieces do not need to be oriented correctly at this stage. A maximum of 12 moves is required to meet
+                     the middle layer. The pieces do not need to be positioned correctly at this stage. A maximum of 12 moves is required to meet
                      these conditions.
                 </p>
                 <p>
@@ -150,7 +151,7 @@
                     Both phases use an iterative deepening search, gradually increasing the search depth until a solution is found.
                 </p>
                 <p>
-                    An experiences human speedcuber takes roughly 60 moves on average to solve the cube, where as this method takes a maximum of 30.
+                    An experienced human speedcuber takes roughly 60 moves on average to solve the cube, whereas this method takes a maximum of 30.
                 </p>
 
             </section>
@@ -185,12 +186,13 @@
 
                 <p>
                     The application also supports adjustable playback speeds, pausing as well as a progress bar which tracks and displays the
-                    number of moves left to solve the cube.
+                    number of moves completed to solve the cube.
                      
                     </p>
 
 
             </section>
+            </div>
 
             <!-- ==================== PROJECT NAVIGATION ==================== -->
 

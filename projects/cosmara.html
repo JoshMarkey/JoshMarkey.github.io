@@ -1,26 +1,259 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
     <!-- ==================== DOCUMENT HEAD ==================== -->
 
     <head>
         <title>Cosmara | Joshua Markey</title>
         <link rel="stylesheet" href="../style.css">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
 
     <body>
 
-        <!-- ==================== PROJECT CONTENT ==================== -->
+        <!-- ==================== NAVIGATION BAR ==================== -->
+
+        <header class="navbar">
+            <div class="navContainer">
+
+                <!-- Website logo -->
+                <a class="logo" href="../index.html">JM</a>
+
+                <!-- Navigation links -->
+                <nav class="navLinks">
+                    <a href="../index.html#projects">Projects</a>
+                    <a href="../index.html#about">About</a>
+                    <a href="../assets/documents/JoshuaMarkeyCV.pdf"
+                        target="_blank" rel="noopener noreferrer">CV</a>
+                    <a href="https://github.com/JoshMarkey"
+                        target="_blank" rel="noopener noreferrer">GitHub</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
 
         <main class="container">
 
-            <a href="../index.html">Back to Portfolio</a>
+            <!-- ==================== PROJECT HEADER ==================== -->
 
-            <h1 Cosmara</h1>
+            <section class="projectHeader">
 
-            <p>Project details coming soon.</p>
+                <a class="backLink" href="../index.html#projects">
+                    &larr; Back to Projects
+                </a>
+
+                <p class="projectCategory">COMMERCIAL PROJECT</p>
+
+                <h1>Cosmara</h1>
+
+                <p class="projectSubtitle">
+                    A sci-fi role playing app developed in Unity and released on IOS and Android, focused on community driven storytelling.
+                </p>
+
+                <!-- Technologies used -->
+                <div class="projectTags">
+                    <span>C#</span>
+                    <span>Unity</span>
+                    <span>Firebase</span>
+                    <span>Mobile</span>
+                </div>
+
+                <div class="projectButtons">
+
+                    <span class="privateRepo">
+                        Private Repository
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- ==================== PROJECT DEMONSTRATION ==================== -->
+
+            <section class="projectDemonstration">
+
+                <video class="projectVideo cosmaraVideo"
+                    controls
+                    muted
+                    autoplay
+                    playsinline>
+
+                    <source src="../assets/projects/cosmara/demo.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+            </section>
+
+
+            <!-- ==================== PROJECT ARTICLE ==================== -->
+
+            <div class="projectArticle">
+
+                <!-- ==================== PROJECT OVERVIEW ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Project Overview</h2>
+
+                    <p>
+                        Cosmara was a sci-fi role-playing game inspired by Dungeons & Dragons. The app was designed to
+                         allow users to track their characters and share stories within the universe. Users could build upon each other's
+                         stories, creating a world which continuously evolved through contributions from the community.
+                    </p>
+                    <p>
+                        I worked as one of two developers on the project, with my main responsibility being the design and
+                         implementation of the database and backend. I also implemented user authentication, in-app purchases
+                         and a branching character creation questionnaire.
+                    </p>
+
+                </section>
+
+                <!-- ==================== FIREBASE INTEGRATION ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Firebase Integration</h2>
+
+                    <p>
+                        I designed and implemented the application's backend using Firebase Realtime Database.
+                         This involved designing the database structure and developing the systems within Unity
+                         responsible for reading and writing data, including user profiles, posts and follower relationships.
+                    </p>
+                    <p>
+                        Database operations were handled asynchronously to avoid blocking the main thread whilst
+                         waiting for responses. I also implemented local caching to reduce unnecessary database
+                         requests and improve responsiveness.
+                    </p>
+                    <p>
+                        To keep the database secure, I added rules to control the read and write permissions, ensuring users
+                         could only access or modify data they had permission to interact with.
+                    </p>
+
+                </section>
+
+                <!-- ==================== USER AUTHENTICATION ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>User Authentication</h2>
+
+                    <p>
+                        The user authentication system used Firebase Authentication, handling
+                         account creation, login and account management.
+                    </p>
+                    <p>
+                        Each account was linked to a unique user profile within the database, allowing users
+                         to access their character, posts and purchased content when logging in on different devices.
+                    </p>
+
+                </section>
+
+                <!-- ==================== IN-APP PURCHASES ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>In-App Purchases</h2>
+
+                    <p>
+                        I implemented in-app purchases using Unity IAP, this allowed users to purchase additional
+                         cosmetics for their characters on both iOS and Android.
+                    </p>
+                    <p>
+                        Purchased cosmetics were stored against the user's profile within Firebase rather than
+                         locally on the device. This data was retrieved when the user logged in, allowing them
+                         to access their purchased content across multiple devices.
+                    </p>
+
+                </section>
+
+                <!-- ==================== CHARACTER QUESTIONNAIRE ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Character Questionnaire</h2>
+
+                    <p>
+                        I developed a branching questionnaire used to determine a user's character class and race.
+                         Each response could lead to a different question, determine the character's class or
+                         complete the questionnaire by determining their race.
+                    </p>
+                    <p>
+                        Questions and responses were defined using Unity ScriptableObjects, separating the
+                         questionnaire data from the logic responsible for progressing through it. This allowed
+                         questions, responses and their associated outcomes to be modified within the Unity
+                         editor without requiring changes to the code.
+                    </p>
+
+                </section>
+
+                <!-- ==================== COMMERCIAL DEVELOPMENT ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Commercial Development</h2>
+
+                    <p>
+                        I worked closely with another developer, artists, UI designers and the client throughout
+                        the development of Cosmara. This involved coordinating the development of the backend
+                        with the frontend systems being implemented by the other developer.
+                    </p>
+                    <p>
+                        The application was developed and released for both iOS and Android, giving me
+                        experience working within a multidisciplinary team and taking a commercial
+                        project through to release.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- ==================== PROJECT NAVIGATION ==================== -->
+
+            <div class="projectBottomNav">
+
+                <a class="backLink" href="../index.html#projects">
+                    &larr; Back to Projects
+                </a>
+
+            </div>
 
         </main>
+
+        <!-- ==================== FOOTER ==================== -->
+
+        <footer class="footer">
+
+            <div class="footerContainer">
+
+                <!-- Copyright information -->
+                <p class="footerCopyright">
+                    &copy; 2026 Joshua Markey
+                </p>
+
+                <!-- Contact and professional links -->
+                <div class="footerLinks">
+
+                    <a href="https://github.com/JoshMarkey"
+                        target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                    <a href="https://www.linkedin.com/in/josh-markey-539015259"
+                        target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                    <a href="mailto:joshua.markey@outlook.com">Email</a>
+
+                </div>
+
+            </div>
+
+        </footer>
 
     </body>
 
