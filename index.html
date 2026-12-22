@@ -78,33 +78,53 @@
 
                     <!-- ========== CUSTOM GAME ENGINE ========== -->
 
-                    <a class="projectCard projectWide" href="projects/game-engine.html">
+<a class="projectCard projectWide" href="projects/game-engine.html">
 
-                        <!-- Project thumbnail and video preview -->
-                        <div class="projectMedia">
-                            <span>Placeholder</span>
-                        </div>
+    <!-- Project thumbnail and video preview -->
+    <div class="projectMedia">
 
-                        <!-- Project information -->
-                        <div class="projectContent">
+        <!-- Static project thumbnail -->
+        <img class="projectThumbnail"
+            src="assets/projects/gameEngine/Dragon.webp"
+            alt="Stanford Dragon rendered in my custom game engine">
 
-                            <h3>Custom Game Engine</h3>
+        <!-- Animated project preview -->
+        <video class="projectPreview"
+            muted
+            loop
+            playsinline
+            preload="none">
 
-                            <p class="projectDescription">
-                                Built a 3D game engine from scratch in C++
-                            </p>
+            <source src="assets/projects/gameEngine/gameEnginePreview.mp4"
+                type="video/mp4">
 
-                            <!-- Technologies used -->
-                            <div class="projectTags">
-                                <span>C++</span>
-                                <span>OpenGL</span>
-                                <span>GLSL</span>
-                                <span>SDL2</span>
-                            </div>
+        </video>
 
-                        </div>
+    </div>
 
-                    </a>
+    <!-- Project information -->
+    <div class="projectContent">
+
+        <h3>Custom Game Engine</h3>
+
+        <p class="projectDescription">
+            A 3D game engine built from scratch in C++, featuring
+            an entity-component architecture, real-time rendering,
+            dynamic lighting, shadows and rigid body physics.
+        </p>
+
+        <!-- Technologies used -->
+        <div class="projectTags">
+            <span>C++</span>
+            <span>OpenGL</span>
+            <span>GLSL</span>
+            <span>SDL2</span>
+            <span>OpenAL</span>
+        </div>
+
+    </div>
+
+</a>
 
 
                     <!-- ========== 2048 AI FRAMEWORK ========== -->

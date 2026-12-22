@@ -1,26 +1,419 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
     <!-- ==================== DOCUMENT HEAD ==================== -->
 
     <head>
-        <title>Game Engine | Joshua Markey</title>
+        <title>Custom Game Engine | Joshua Markey</title>
         <link rel="stylesheet" href="../style.css">
+
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
     </head>
 
     <body>
 
-        <!-- ==================== PROJECT CONTENT ==================== -->
+        <!-- ==================== NAVIGATION BAR ==================== -->
+
+        <header class="navbar">
+            <div class="navContainer">
+
+                <!-- Website logo -->
+                <a class="logo" href="../index.html">JM</a>
+
+                <!-- Navigation links -->
+                <nav class="navLinks">
+                    <a href="../index.html#projects">Projects</a>
+                    <a href="../index.html#about">About</a>
+                    <a href="../assets/documents/JoshuaMarkeyCV.pdf"
+                        target="_blank" rel="noopener noreferrer">CV</a>
+                    <a href="https://github.com/JoshMarkey"
+                        target="_blank" rel="noopener noreferrer">GitHub</a>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
 
         <main class="container">
 
-            <a href="../index.html">Back to Portfolio</a>
+            <!-- ==================== PROJECT HEADER ==================== -->
 
-            <h1 Cosmara</h1>
+            <section class="projectHeader">
 
-            <p>Project details coming soon.</p>
+                <a class="backLink" href="../index.html#projects">
+                    &larr; Back to Projects
+                </a>
+
+                <p class="projectCategory">GAME ENGINE &amp; GRAPHICS PROGRAMMING</p>
+
+                <h1>Custom Game Engine</h1>
+
+                <p class="projectSubtitle">
+                    A custom 3D game engine built from scratch in C++, featuring an
+    entity-component architecture, real-time rendering and integrated
+    physics, audio and input systems.
+                </p>
+
+                <!-- Technologies used -->
+                <div class="projectTags">
+                    <span>C++</span>
+                    <span>OpenGL</span>
+                    <span>GLSL</span>
+                    <span>SDL2</span>
+                    <span>OpenAL</span>
+                    <span>Bullet Physics</span>
+                </div>
+
+                <div class="projectButtons">
+
+                    <a class="primaryButton"
+                        href="https://github.com/JoshMarkey/GameEngine"
+                        target="_blank" rel="noopener noreferrer">
+                        View Source Code
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- ==================== PROJECT DEMONSTRATION ==================== -->
+
+            <section class="projectDemonstration">
+
+                <video class="projectVideo"
+                    controls
+                    muted
+                    autoplay
+                    playsinline
+                    preload="metadata"
+                    poster="../assets/projects/gameEngine/Dragon.webp">
+
+                    <source src="../assets/projects/gameEngine/gameEngineDemo.mp4"
+                        type="video/mp4">
+
+                    Your browser does not support video playback.
+
+                </video>
+
+            </section>
+
+            <div class="projectArticle">
+
+                <!-- ==================== PROJECT OVERVIEW ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Project Overview</h2>
+
+                    <p>
+                        I developed this engine from scratch in C++ to gain experience
+                        with the underlying systems involved in games development.
+                        I designed the engine architecture, implemented the rendering
+                        and resource management systems, and integrated external
+                        libraries for physics, audio and input.
+                    </p>
+
+                    <p>
+                        The engine is designed around reusable components, allowing
+                        different scenes and gameplay behaviours to be created without
+                        modifying the underlying engine. The demonstration showcases
+                        a 150-cube physics simulation, dynamic lighting and shadows,
+                        and the rendering of a model containing over 870,000 triangles.
+                    </p>
+
+                </section>
+
+                <!-- ==================== ENGINE ARCHITECTURE ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Engine Architecture</h2>
+
+                    <p>
+                        I designed the engine around an entity-component architecture.
+                        Each entity contains a collection of components which define its
+                        behaviour and properties, rather than requiring a separate
+                        class for each type of game object.
+                    </p>
+
+                    <p>
+                        I used C++ templates to implement component creation and retrieval,
+                        allowing components of different types to be attached to and
+                        accessed from an entity through a common interface. New behaviours
+                        can be created by inheriting from the base Component class and
+                        overriding its lifecycle functions.
+                    </p>
+
+                    <p>
+                        The core of the engine manages the main game loop, entity lifetimes
+                        and the execution of components across physics, logic, rendering
+                        and GUI stages. For example, a cube in the physics demonstration
+                        is constructed by combining a Transform, ModelRenderer, BoxCollider
+                        and RigidBody component.
+                    </p>
+
+                </section>
+
+                <!-- ==================== RENDERING PIPELINE ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Rendering Pipeline</h2>
+
+                    <p>
+                        I implemented a real-time rendering pipeline using OpenGL and
+                        GLSL. The engine supports loading OBJ models, textures and custom
+                        vertex and fragment shaders. Vertex positions, texture coordinates
+                        and normals are uploaded to the GPU using vertex buffer objects
+                        (VBOs), with vertex array objects (VAOs) defining how the
+                        vertex attributes are accessed.
+                    </p>
+                    <p>
+                        Rendering is handled through a ModelRenderer component, which
+                        passes model, view and projection matrices, textures and material
+                        properties to the appropriate shader. This allows individual
+                        entities to use different models, materials and shaders without
+                        requiring changes to the rendering pipeline.
+                    </p>
+
+                    <p>
+                        The engine also supports switching between solid and wireframe
+                        rendering at runtime. The demonstration uses an 871,414-triangle
+                        Stanford Dragon model, switching to a simplified 47,794-triangle
+                        version in wireframe mode so that the underlying geometry is
+                        more clearly visible.
+                    </p>
+
+                    <div class="projectSplit">
+
+                        <figure class="projectFigure">
+
+                            <img src="../assets/projects/gameEngine/Dragon.webp"
+                                alt="Stanford Dragon rendered with solid shading"
+                                loading="lazy">
+
+                            <figcaption>Solid rendering</figcaption>
+
+                        </figure>
+
+                        <figure class="projectFigure">
+
+                            <img src="../assets/projects/gameEngine/WireFrame.webp"
+                                alt="Stanford Dragon rendered in wireframe mode"
+                                loading="lazy">
+
+                            <figcaption>Wireframe rendering</figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </section>
+
+                <!-- ==================== LIGHTING AND SHADOWS ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Lighting and Shadows</h2>
+
+                    <div class="projectSplit">
+
+                        <div>
+                            <p>
+                                I developed custom GLSL shaders supporting directional and point
+                                lights, combining ambient, diffuse and specular lighting.
+                                Materials expose individual lighting strengths and shininess
+                                parameters, allowing surfaces to range from matte to glossy
+                                using the same shader.
+                            </p>
+
+                            <p>
+                                I implemented dynamic shadow mapping using a separate rendering
+                                pass. Shadow-casting geometry is rendered from the directional
+                                light's perspective into a 2048 × 2048 depth texture, which is
+                                then sampled during the main rendering pass to determine whether
+                                a surface is in shadow.
+                            </p>
+
+                            <p>
+                                The shadow map is regenerated each frame, allowing both moving
+                                objects and changes in light direction to affect shadows in
+                                real time. Depth bias is used to reduce self-shadowing artefacts,
+                                alongside 4x multisample anti-aliasing (MSAA) to improve the
+                                appearance of geometry edges.
+                            </p>
+                        </div>
+
+                        <figure class="projectFigure">
+
+                            <img src="../assets/projects/gameEngine/Lighting.webp"
+                                alt="Spheres demonstrating different material properties and dynamic shadows"
+                                loading="lazy">
+
+                            <figcaption>Lighting and material demonstration</figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </section>
+
+                <!-- ==================== PHYSICS SYSTEM ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Physics System</h2>
+
+                    <div class="projectSplit">
+
+                        <div>
+                            <p>
+                                I integrated Bullet Physics into the engine through rigid body
+                                and collider components, allowing physics behaviour to be added
+                                to existing entities. The components expose properties such as
+                                mass and collision shape, as well as functions for applying
+                                impulses.
+                            </p>
+
+                            <p>
+                                The physics world uses fixed simulation substeps of 1/60th of a
+                                second, with the number of substeps determined by the elapsed
+                                frame time.
+                                Following each physics update, the position and rotation of
+                                each dynamic rigid body are synchronised with its entity's
+                                Transform component, including conversion between quaternion
+                                and Euler angle representations.
+                            </p>
+
+                            <p>
+                                I separated collision geometry from rigid body behaviour,
+                                providing box colliders and static mesh colliders. Rigid bodies
+                                are registered with and removed from the physics world as
+                                their components are created and destroyed.
+                            </p>
+                        </div>
+
+                        <figure class="projectFigure">
+
+                            <img src="../assets/projects/gameEngine/Physics.webp"
+                                alt="Rigid body cube simulation with a platform and ramps"
+                                loading="lazy">
+
+                            <figcaption>Rigid body physics demonstration</figcaption>
+
+                        </figure>
+
+                    </div>
+
+                </section>
+
+                <!-- ==================== RESOURCE MANAGEMENT ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Resource Management</h2>
+
+                    <p>
+                        I implemented a centralised resource management system responsible
+                        for loading and caching assets, including models, textures,
+                        shaders, fonts and audio. A templated loading interface allows
+                        different resource types to be requested through the same system,
+                        with existing resources being reused rather than loaded repeatedly.
+                    </p>
+
+                    <p>
+                        Resources are managed using shared pointers, allowing multiple
+                        entities to reference the same asset without duplicating its
+                        data. Resources which have not been requested for a defined
+                        period of time are removed from the cache, allowing assets
+                        which are no longer referenced to be released.
+                    </p>
+
+                    <p>
+                        OpenGL resources are encapsulated within dedicated C++ classes,
+                        using destructors to release GPU resources when their objects
+                        are destroyed. Texture data is also released from CPU memory
+                        once it has been uploaded to the GPU, reducing unnecessary
+                        memory usage.
+                    </p>
+
+                </section>
+
+                <!-- ==================== SUPPORTING SYSTEMS ==================== -->
+
+                <section class="projectSection">
+
+                    <h2>Supporting Systems</h2>
+
+                    <p>
+                        I implemented an input system which abstracts SDL2 event
+                        handling, providing components with a consistent interface
+                        for accessing keyboard, mouse and controller input.
+                        This allows gameplay behaviour to be implemented without
+                        interacting directly with SDL2.
+                    </p>
+
+                    <p>
+                        Audio is integrated using OpenAL through sound source and
+                        listener components. Their positions are updated using entity
+                        transforms, allowing positional audio alongside configurable
+                        volume and looping.
+                    </p>
+
+                    <p>
+                        I also implemented a GUI system supporting images, buttons and
+                        text rendering using bitmap font atlases. Text geometry is
+                        generated dynamically and submitted in a single draw call per
+                        string using reusable GPU buffers. This system is used to
+                        display the scene information and live performance statistics
+                        throughout the demonstration.
+                    </p>
+
+                </section>
+
+            </div>
+
+            <!-- ==================== PROJECT NAVIGATION ==================== -->
+
+            <div class="projectBottomNav">
+
+                <a class="backLink" href="../index.html#projects">
+                    &larr; Back to Projects
+                </a>
+
+            </div>
 
         </main>
+
+        <!-- ==================== FOOTER ==================== -->
+
+        <footer class="footer">
+
+            <div class="footerContainer">
+
+                <!-- Copyright information -->
+                <p class="footerCopyright">
+                    &copy; 2026 Joshua Markey
+                </p>
+
+                <!-- Contact and professional links -->
+                <div class="footerLinks">
+
+                    <a href="https://github.com/JoshMarkey"
+                        target="_blank" rel="noopener noreferrer">GitHub</a>
+
+                    <a href="https://www.linkedin.com/in/josh-markey-539015259"
+                        target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+                    <a href="mailto:joshua.markey@outlook.com">Email</a>
+
+                </div>
+
+            </div>
+
+        </footer>
 
     </body>
 
